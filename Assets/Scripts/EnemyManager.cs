@@ -28,7 +28,11 @@ public class EnemyManager : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {//怪物生成的倒计时器
+    {//若波次没有运行则不再刷怪
+        if (!WaveManager.instance.WaveRunning()) {
+            return;
+        }
+        //怪物生成的倒计时器
         currentTimeBetweenSpans-= Time.deltaTime;
         //到时间了，生成怪物
         if (currentTimeBetweenSpans <= 0)

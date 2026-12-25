@@ -27,8 +27,12 @@ public class WaveManager : MonoBehaviour
     
     void Start()
     {
-        StartNewWave();   
+        StartNewWave();
+        timeText.text = "30";
+        waveText.text = "Wave:1";
     }
+    //检测波次是否运行
+    public bool WaveRunning() => waveRunning;
     void StartNewWave()
     {//开始新波次时停止所有协程
         StopAllCoroutines();
@@ -38,11 +42,53 @@ public class WaveManager : MonoBehaviour
         currentWave++;
         //波次运行设置为true
         waveRunning = true;
-        //
+        //当前波次时间设为30
+        currentWaveTime = 30;
+        //显示波次文本
+        waveText.text = "Wave"+currentWave;
+        //波次的协同程序启动方法
+        StartCoroutine(WaveTimer());
+        
+        //波次运行方法
+       IEnumerator WaveTimer()
+        {
+            while (waveRunning)
+            {//每秒等待一秒，波次时间递减
+                yield return new WaitForSeconds(1f);
+                currentWaveTime--;
+                //把时间转化为字符串赋值给文本
+                timeText.text=currentWaveTime.ToString();
+                //当时间结束，调用波次完成
+                if (currentWaveTime <=0)
+                {
+                    WaveComplete();
+                }
+                //返还资源
+                yield return null;
+
+            }
+        }
+        void WaveComplete()
+        {//终止当前脚本上运行的所有协程
+            StopAllCoroutines();
+            //清空战场，敌人
+            EnemyManager.Instance.DestroyAllEnemies();
+            //退出循环
+            waveRunning = false;
+            //重置倒计时,赋值给时间文本
+            currentWaveTime = 30;
+            timeText.text=currentWaveTime.ToString();
+            //改变UI颜色
+            timeText.color= Color.red;
+        }
+
     }
     // Update is called once per frame
     void Update()
     {
-        
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            StartNewWave();
+        }
     }
 }
