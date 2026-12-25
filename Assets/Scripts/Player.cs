@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class NewBehaviourScript : MonoBehaviour
+public class Player : MonoBehaviour
 {//文本渲染,序列化字段
     [SerializeField] TextMeshProUGUI healthText;
     Animator anim;
@@ -81,5 +81,7 @@ public class NewBehaviourScript : MonoBehaviour
     void Die()
     {
         dead = true;
+        //测试
+        GameManger.instance.GameOver();
     }
 }
