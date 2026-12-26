@@ -112,6 +112,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3b40a7c0826122408a055654b89a82f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dropPrefab: {fileID: 2103071292229393835, guid: 18a070e27f713e640b02a740212aa823, type: 3}
+  dropChance: 1
   speed: 4
   maxHealth: 100
 --- !u!95 &7072648299716990006

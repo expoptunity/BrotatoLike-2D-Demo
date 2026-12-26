@@ -37,7 +37,7 @@ public class WaveManager : MonoBehaviour
     {//开始新波次时停止所有协程
         StopAllCoroutines();
         //设置字体颜色
-        timeText.color= Color.red;
+        timeText.color= Color.white;
         //波次加一
         currentWave++;
         //波次运行设置为true
@@ -71,15 +71,21 @@ public class WaveManager : MonoBehaviour
         void WaveComplete()
         {//终止当前脚本上运行的所有协程
             StopAllCoroutines();
+            //关闭波次
+            waveRunning = false;
             //清空战场，敌人
             EnemyManager.Instance.DestroyAllEnemies();
-            //退出循环
-            waveRunning = false;
+           
             //重置倒计时,赋值给时间文本
             currentWaveTime = 30;
             timeText.text=currentWaveTime.ToString();
             //改变UI颜色
             timeText.color= Color.red;
+            // 清空场上未拾取的材料
+            foreach (Pickup p in FindObjectsOfType<Pickup>())
+            {
+                Destroy(p.gameObject);
+            }
         }
 
     }

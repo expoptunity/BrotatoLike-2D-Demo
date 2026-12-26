@@ -4,6 +4,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {//文本渲染,序列化字段
     [SerializeField] TextMeshProUGUI healthText;
+    [SerializeField] TextMeshProUGUI HPText;
     Animator anim;
     Rigidbody2D rb;
     [SerializeField] float moveSpeed=6;
@@ -17,7 +18,9 @@ public class Player : MonoBehaviour
     int facingDirection = 1;
     private void Start()
     {
-        anim=GetComponent<Animator>();
+        HPText.color = Color.red;
+        healthText.color = Color.red;
+        anim =GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         currentHealth = maxHealth;//游戏开始初始血量
         healthText.text=maxHealth.ToString();
@@ -73,15 +76,21 @@ public class Player : MonoBehaviour
         //扣血
         currentHealth -= damage;
         //输出当前血量在屏幕上，并设置血量范围在0到最大生命值之间
+        
         healthText.text = Mathf.Clamp(currentHealth,0,maxHealth).ToString();
         //是否死亡
         if (currentHealth <= 0)
+        {
             Die();
+            //暂停时间
+            Time.timeScale = 0;
+        }
+        
     }
     void Die()
     {
         dead = true;
-        //测试
-        GameManger.instance.GameOver();
+        
+        GameManager.instance.GameOver();
     }
 }

@@ -22,16 +22,13 @@ public class GunManager : MonoBehaviour
         gunPosition.Add(new Vector2(0.7f, -0.60f));
         gunPosition.Add(new Vector2(-0.7f, 0.2f));
         gunPosition.Add(new Vector2(0.7f, 0.2f));
-        //添加两把枪
+        //添加1把枪
         AddGun();
-        AddGun();
+        
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.G))
-        {
-            AddGun();
-        }
+        
     }
 
     //添加枪的方法
