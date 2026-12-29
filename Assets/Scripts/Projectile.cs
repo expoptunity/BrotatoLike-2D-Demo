@@ -29,7 +29,7 @@ public class Projectile : MonoBehaviour
             //销毁子弹
             Destroy(gameObject);
             //敌人扣血
-            enemy.Hit(25);
+            enemy.Hit(GameManager.instance.GetBulletDamage());
         }
 
         

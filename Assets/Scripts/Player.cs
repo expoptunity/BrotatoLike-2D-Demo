@@ -93,4 +93,12 @@ public class Player : MonoBehaviour
         
         GameManager.instance.GameOver();
     }
+    //升级时回满血量
+    public void HealFull()
+    {
+        if (dead)
+            return;
+        currentHealth = maxHealth;
+        healthText.text = currentHealth.ToString();
+    }
 }

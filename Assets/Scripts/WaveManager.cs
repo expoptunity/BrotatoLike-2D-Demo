@@ -33,7 +33,7 @@ public class WaveManager : MonoBehaviour
     }
     //检测波次是否运行
     public bool WaveRunning() => waveRunning;
-    void StartNewWave()
+    public void StartNewWave()
     {//开始新波次时停止所有协程
         StopAllCoroutines();
         //设置字体颜色
@@ -86,15 +86,15 @@ public class WaveManager : MonoBehaviour
             {
                 Destroy(p.gameObject);
             }
-        }
-
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.Space))
-        {
+            //有升级就先弹升级面板，选完再开始下一波
+            if (GameManager.instance != null && GameManager.instance.HasPendingUpgrades())
+            {
+                if (GameManager.instance.ShowUpgradePanel())
+                    return;
+            }
+            //没有升级则直接进入下一波
             StartNewWave();
         }
+
     }
 }
