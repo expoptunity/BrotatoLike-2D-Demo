@@ -33,6 +33,11 @@ public class WaveManager : MonoBehaviour
     }
     //检测波次是否运行
     public bool WaveRunning() => waveRunning;
+    //获取当前波次
+    public int GetCurrentWave()
+    {
+        return currentWave;
+    }
     public void StartNewWave()
     {//开始新波次时停止所有协程
         StopAllCoroutines();

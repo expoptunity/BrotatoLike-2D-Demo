@@ -9,8 +9,8 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] GameObject enemyPrefab;
     //警示时间
     [SerializeField] float warningTime = 1f;
-    //敌人生成的间隔时间
-    [SerializeField] float timeBetweenSpawns = 0.5f;
+    //各阶段刷怪间隔（秒）：索引0=第1-2波，1=第3-4波，2=第5-6波，3=第7-8波，4=第9-10波，5=第11波及以后
+    [SerializeField] float[] timeBetweenSpawnsByWave = { 0.9f, 0.8f, 0.7f, 0.6f, 0.5f, 0.4f };
     //控制敌人生成的频率
     float currentTimeBetweenSpanws=1f;
     //敌人父对象
@@ -45,8 +45,8 @@ public class EnemyManager : MonoBehaviour
         { Vector2 randomPosition = RandomPosition();
             StartCoroutine(ShowWaning(randomPosition));
 
-            //重置倒计时
-            currentTimeBetweenSpanws = timeBetweenSpawns;
+            //重置倒计时，按当前波次取对应间隔
+            currentTimeBetweenSpanws = GetSpawnInterval();
           
         }
 
@@ -70,6 +70,17 @@ public class EnemyManager : MonoBehaviour
         Destroy(e.gameObject);
         var a = Instantiate(enemyPrefab, pos, Quaternion.identity);
         a.transform.SetParent(enemiesParent);
+    }
+    //按当前波次获取刷怪间隔（每两波变化一次，第11波及以后使用最后一项）
+    float GetSpawnInterval()
+    {
+        if (timeBetweenSpawnsByWave == null || timeBetweenSpawnsByWave.Length == 0)
+            return 0.9f;
+
+        int wave = WaveManager.instance.GetCurrentWave();
+        //第1-2波索引为0，第3-4波索引为1，以此类推
+        int index = Mathf.Clamp((wave - 1) / 2, 0, timeBetweenSpawnsByWave.Length - 1);
+        return timeBetweenSpawnsByWave[index];
     }
     //随机的敌人生成位置
     Vector2 RandomPosition()
